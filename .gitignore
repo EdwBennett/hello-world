@@ -1,1 +1,10 @@
 /target
+
+# Rust
+target/
+crates/*/pkg/
+
+# Astro / Node
+web/node_modules/
+web/dist/
+web/.astro/
