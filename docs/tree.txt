@@ -1,0 +1,32 @@
+tree -a -I '.git|target|node_modules|dist|.astro|pkg'
+.
+├── Cargo.lock
+├── Cargo.toml
+├── CLAUDE.md
+├── crates
+│   └── hello_world
+│       ├── Cargo.toml
+│       └── src
+│           └── main.rs
+├── docs
+├── .github
+│   └── workflows
+│       └── deploy.yml
+├── .gitignore
+└── web
+    ├── AGENTS.md
+    ├── astro.config.mjs
+    ├── .gitignore
+    ├── package.json
+    ├── package-lock.json
+    ├── public
+    │   ├── favicon.ico
+    │   └── favicon.svg
+    ├── README.md
+    ├── src
+    │   └── pages
+    │       └── index.astro
+    ├── tsconfig.json
+    └── .vscode
+        ├── extensions.json
+        └── launch.json
