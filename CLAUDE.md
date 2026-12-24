@@ -1,32 +1,35 @@
-# Project Context & Architecture
+# hello_world: Astro static site on GitHub Pages, growing into Starlight docs with Rust compiled to Wasm
 
-## Tech Stack & Tool-Chain
-This repository is structured to support a phased rollout of the following full tool-chain:
-- **Frontend / Docs:** Astro, Starlight, TypeScript, Vite
-- **Backend / Core Logic / Wasm:** Rust
-- **Deployment:** GitHub Pages (static output / GitHub Actions)
+## Status
+- **Phase 1 (current):** a plain Astro static site in `web/`. The Rust crate is a placeholder binary that nothing uses yet.
+- **Phase 2:** turn on Starlight docs (its integration is commented out in `web/astro.config.mjs`).
+- **Phase 3:** compile Rust to Wasm and load it through Vite (`vite-plugin-wasm` and `vite-plugin-top-level-await`, also commented out).
 
-## Hard Constraints (CRITICAL)
+Don't start work on a later phase unless I ask for it.
 
-### 1. Git Operations (Strictly Forbidden)
-- **Do NOT execute `git` commands:** Never invoke `git` via the Bash tool (`git status`, `git diff`, `git add`, `git commit`, `git checkout`, `git push`, etc.).
-- **Do NOT ask about Git:** Never ask for permission to run `git` commands, stage files, or create commits.
-- **User-Managed Version Control:** All version control operations are handled exclusively by the user.
+## Layout
+- `web/`: the Astro project, with its own `package.json`. See `web/CLAUDE.md`.
+- `crates/hello_world/`: the Rust crate. The Cargo workspace is the root `Cargo.toml`.
+- `.github/workflows/deploy.yml`: on push to `main`, builds `web/` with `withastro/action` and deploys to GitHub Pages. CI doesn't build or test Rust.
+- `docs/`: my notes. Not site content.
 
-### 2. Phased Evolution & Scaffolding Policy
-- **Preserve Unused Scaffolding:** Existing directories, placeholder files, and configuration files (e.g., `Cargo.toml`, Rust crates, Vite plugins, GitHub workflows, or empty folders) are intentional architectural anchors for future phases of the tool-chain.
-- **No Unsolicited Deletions:** **NEVER** delete, rename, or "clean up" files, directories, dependencies, or config blocks just because they appear unused, unreferenced, or inactive in the current build.
-- **Ask First:** If an unused file, directory, or configuration causes a build conflict or appears genuinely obsolete, **stop and ask for explicit confirmation** before removing or modifying it.
+## Intentional scaffolding (keep, even if unused)
+- The commented-out Starlight integration and Vite plugins in `web/astro.config.mjs`
+- The root `Cargo.toml` workspace and `crates/hello_world/`
+- `.github/workflows/deploy.yml`
+- `docs/`
 
-## Coding Conventions
-- **TypeScript:** Prefer strict typing (`strict: true`). Avoid `any`; use `unknown` or explicit interfaces/types.
-- **Astro & Starlight:** Follow standard Starlight content collection schemas (`src/content/config.ts`) and keep Markdown/MDX documentation frontmatter valid.
-- **Rust:** Follow standard `rustfmt` and `clippy` idioms. Keep Rust modules decoupled so they can compile cleanly (e.g., for WebAssembly integration via Vite or standalone build tasks).
-- **Build & Static Output:** Ensure all frontend assets and routing remain compatible with static site generation (SSG) for GitHub Pages (respecting `base` path configurations in `astro.config.mjs`).
+Ask before deleting or renaming anything else you didn't create.
 
-## Agent Workflow Rules
-1. **Use Built-in Inspection Tools:** To inspect files or search code, use `Read`, `Glob`, and `Grep`—never shell commands like `git status` or `git grep`.
-2. **Check Existing Structure First:** Before creating new config files or directories, inspect the root and subdirectories to align with existing placeholders.
-3. **Minimal Footprint:** Only install new packages or crates when directly required for the active task.
-4. **Verify Builds:** Run the relevant build/check commands (e.g., `npm run build`, `astro check`, `cargo check`) after making changes to ensure active components do not regress.
+## Git
+I do version control: staging, commits, branches, pushes. You may run read-only git (`status`, `diff`, `log`, `show`, `blame`) to understand the repo and review your changes. Don't run git commands that change the repo, its refs or its config. If a task needs one, give me the exact command to run. End each task with a list of the files you changed.
 
+## Checks (run the ones that match what you changed)
+- Site: `npm --prefix web run build`
+- Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`
+
+Type checking (`astro check`) and Wasm-target checks belong to later phases. Don't install tools for them now.
+
+## Constraints
+- Static output only (`output: 'static'`). `site` is `https://edwbennett.github.io` and `base` is `/hello-world`: internal links and asset URLs must include the base (for example, through `import.meta.env.BASE_URL`).
+- Ask before adding an npm package or a crate.
