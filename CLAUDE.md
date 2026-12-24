@@ -24,9 +24,10 @@ Ask before deleting or renaming anything else you didn't create.
 ## Git
 I do version control: staging, commits, branches, pushes. You may run read-only git (`status`, `diff`, `log`, `show`, `blame`) to understand the repo and review your changes. Don't run git commands that change the repo, its refs or its config. If a task needs one, give me the exact command to run. End each task with a list of the files you changed.
 
-## Checks (run the ones that match what you changed)
-- Site: `npm --prefix web run build`
-- Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`
+## Build, run and checks
+The commands live in the README, imported here. After a change, run the checks listed under its "Checks" heading that match what you changed.
+
+@README.md
 
 Type checking (`astro check`) and Wasm-target checks belong to later phases. Don't install tools for them now.
 
