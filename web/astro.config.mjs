@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-// import starlight from '@astrojs/starlight';
+import starlight from '@astrojs/starlight';
 // import wasm from 'vite-plugin-wasm';
 // import topLevelAwait from 'vite-plugin-top-level-await';
 export default defineConfig({
@@ -8,9 +8,9 @@ export default defineConfig({
     base: '/hello-world',
     output: 'static',
     integrations: [
-        // starlight({
-        // title: 'Hello World Docs',
-        // }),
+        starlight({
+            title: 'Hello World Docs',
+        }),
     ],
     vite: {
         plugins: [

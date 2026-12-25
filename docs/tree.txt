@@ -2,6 +2,8 @@ tree -a -I '.git|target|node_modules|dist|.astro|pkg'
 .
 ├── Cargo.lock
 ├── Cargo.toml
+├── .claude
+│   └── settings.json
 ├── CLAUDE.md
 ├── crates
 │   └── hello_world
@@ -9,13 +11,16 @@ tree -a -I '.git|target|node_modules|dist|.astro|pkg'
 │       └── src
 │           └── main.rs
 ├── docs
+│   └── tree.txt
 ├── .github
 │   └── workflows
 │       └── deploy.yml
 ├── .gitignore
+├── README.md
 └── web
     ├── AGENTS.md
     ├── astro.config.mjs
+    ├── CLAUDE.md
     ├── .gitignore
     ├── package.json
     ├── package-lock.json
@@ -30,3 +35,5 @@ tree -a -I '.git|target|node_modules|dist|.astro|pkg'
     └── .vscode
         ├── extensions.json
         └── launch.json
+
+13 directories, 23 files
