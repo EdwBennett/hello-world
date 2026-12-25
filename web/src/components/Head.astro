@@ -1,0 +1,9 @@
+---
+// Starlight's default <head>, plus the @font-face rules for Noto Sans.
+// A page uses the font by setting --sl-font in its frontmatter `head`.
+import Default from '@astrojs/starlight/components/Head.astro';
+import { Font } from 'astro:assets';
+---
+
+<Default><slot /></Default>
+<Font cssVariable="--font-noto-sans" />
