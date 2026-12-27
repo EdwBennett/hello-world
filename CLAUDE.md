@@ -1,8 +1,9 @@
 # hello_world: Astro static site on GitHub Pages, growing into Starlight docs with Rust compiled to Wasm
 
 ## Status
-- **Phase 1 (current):** a plain Astro static site in `web/`. The Rust crate is a placeholder binary that nothing uses yet.
-- **Phase 2:** turn on Starlight docs (its integration is commented out in `web/astro.config.mjs`).
+- **Phase 1 (done):** a plain Astro static site in `web/`.
+- **Phase 2 (current):** Starlight docs are enabled in `web/astro.config.mjs`, with doc pages in `web/src/content/docs/`. The Rust crate is a placeholder binary that nothing uses yet.
+  - Math renders at build time with KaTeX: write `$...$` for inline math and `$$...$$` for display math in `.md`/`.mdx` pages. `remark-math` and `rehype-katex` are registered under `markdown` in `web/astro.config.mjs`, and Starlight's `customCss` loads `katex/dist/katex.min.css`. Astro 7 runs these plugins only with `@astrojs/markdown-remark` installed, so keep it as a dependency.
 - **Phase 3:** compile Rust to Wasm and load it through Vite (`vite-plugin-wasm` and `vite-plugin-top-level-await`, also commented out).
 
 Don't start work on a later phase unless I ask for it.
@@ -14,7 +15,7 @@ Don't start work on a later phase unless I ask for it.
 - `docs/`: my notes. Not site content.
 
 ## Intentional scaffolding (keep, even if unused)
-- The commented-out Starlight integration and Vite plugins in `web/astro.config.mjs`
+- The commented-out Vite plugins in `web/astro.config.mjs`
 - The root `Cargo.toml` workspace and `crates/hello_world/`
 - `.github/workflows/deploy.yml`
 - `docs/`

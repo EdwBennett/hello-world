@@ -32,6 +32,27 @@ The site is served under the `/hello-world` base path, so locally it is at
 <http://localhost:4321/hello-world/>, not the server root. Internal links and
 asset URLs must include the base, for example through `import.meta.env.BASE_URL`.
 
+### Dev server
+
+Start the dev server in the foreground (stop it with Ctrl+C):
+
+```sh
+npm --prefix web run dev
+```
+
+Or run it in the background, from inside `web/`:
+
+```sh
+npx astro dev --background   # start
+npx astro dev status         # check whether it is running
+npx astro dev logs           # show its output
+npx astro dev stop           # stop it
+```
+
+Either way, view the site at <http://localhost:4321/hello-world/>. For example,
+the Primes page is at <http://localhost:4321/hello-world/primes/>. The server
+reloads when you edit pages and restarts when you change `astro.config.mjs`.
+
 ## Rust crate
 
 ```sh

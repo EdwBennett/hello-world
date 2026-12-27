@@ -3,3 +3,17 @@ title: Primes
 ---
 
 Hello Primes
+
+## Wilson's Theorem
+
+An integer $n > 1$ is prime if and only if
+
+$$
+(n - 1)! \equiv -1 \pmod{n}
+$$
+
+For example, $n = 5$ is prime, and $4! = 24 = 5 \cdot 5 - 1$, so $4! \equiv -1 \pmod{5}$.
+By contrast, $n = 6$ is not prime, and $5! = 120 = 6 \cdot 20$, so $5! \equiv 0 \pmod{6}$.
+
+The theorem gives an exact test for primality, but computing $(n - 1)!$ grows so quickly
+that it is far slower than trial division for anything but small $n$.
